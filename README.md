@@ -44,8 +44,8 @@ clock for testing, for example from the [`beste/clock` library](https://github.c
 use Beste\Clock\FrozenClock;
 use Beste\Cache\InMemoryCache;
 
-$clock = FrozenClock::fromUTC()
-$cache = new InMemoryCache();
+$clock = FrozenClock::fromUTC();
+$cache = new InMemoryCache($clock);
 
 $item = $cache->getItem('key');
 $item->set('value')->expiresAfter(new DateInterval('PT5M'));
